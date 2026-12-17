@@ -1,0 +1,25 @@
+{
+  "key": "carousel_slide_v1",
+  "title": "Carousel slide",
+  "kind": "carousel_slide",
+  "sizes": [
+    {
+      "w": 1080,
+      "h": 1080
+    },
+    {
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "w": 1080,
+      "h": 1920
+    }
+  ],
+  "scale": 2,
+  "locales": [
+    "ckb",
+    "ar",
+    "en"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "params": {
+    "headline": {
+      "text": "Welcome to Rojhalat Kitchen",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "body": {
+      "text": "Fresh, healthy meals every day from 10 am to 11 pm (fair prices for everyone).",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "cta": {
+      "text": "Order now",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "ROJHALAT KITCHEN",
+      "lang": "en",
+      "dir": "ltr"
+    }
+  }
+}

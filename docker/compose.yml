@@ -1,0 +1,43 @@
+# Data services for Orbit Vision OS. Everything else runs natively on the host (ADR 0001).
+# Started by `make dev` / `make up` with `--env-file .env` so passwords come from the root .env.
+name: orbit
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${ORBIT_PG_SUPERUSER_PASSWORD:?set ORBIT_PG_SUPERUSER_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      ORBIT_MIGRATOR_DB_PASSWORD: ${DB_MIGRATOR_PASSWORD:?set DB_MIGRATOR_PASSWORD in .env}
+      ORBIT_APP_DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      ORBIT_SESSIONS_DB_PASSWORD: ${ORBIT_SESSIONS_DB_PASSWORD:?set ORBIT_SESSIONS_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-55432}:5432"
+    volumes:
+      - orbit_pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d orbit"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - orbit_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  orbit_pgdata:
+  orbit_redisdata:

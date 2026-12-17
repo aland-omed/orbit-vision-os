@@ -1,0 +1,21 @@
+{
+  "user_id": "5d4c3b2a-1f0e-4d9c-8b7a-6f5e4d3c2b1a",
+  "turn_id": "0b6f3c1e-8a4d-4f6e-9c2b-5d7e1f3a9b20",
+  "session_id": null,
+  "text": "What is everyone working on?",
+  "attachments": [
+    {
+      "type": "client",
+      "id": "1f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5b"
+    }
+  ],
+  "capability_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvcmJpdCJ9.c2lnbmF0dXJl",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "limits": {
+    "max_turns": 12,
+    "max_budget_usd": 1.5,
+    "deadline_s": 600
+  },
+  "stream_key": "orbit:director:9d4c3b2a-1f0e-4d9c-8b7a-6f5e4d3c2b1a"
+}

@@ -1,0 +1,36 @@
+.env
+.env.*
+!.env.example
+services/*/.env
+services/*/.env.*
+!services/*/.env.example
+services/templates-repo/
+node_modules/
+vendor/
+storage/app/orbit/
+storage/logs/
+frontend/dist/
+services/*/dist/
+services/*/logs/
+docs/evidence/**/*.webm
+docs/evidence/**/*.mov
+.DS_Store
+.phpunit.result.cache
+.overmind.sock
+
+# Laravel
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/.phpunit.cache
+/auth.json
+.env.backup
+.env.production
+*.log
+frontend/tsconfig.tsbuildinfo
+phpunit.local.xml
+
+# Local test evidence (screenshots, logs); kept out of the repository
+docs/evidence/

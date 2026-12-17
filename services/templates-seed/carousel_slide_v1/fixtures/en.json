@@ -1,0 +1,29 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "params": {
+    "step": {
+      "text": "2 / 5",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "heading": {
+      "text": "Drink water every day",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "body": {
+      "text": "Drink at least eight glasses of water each day; it helps digestion and gives the body energy (about 2 liters).",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "Orbit Vision",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "layout": {
+      "logo_position": "center"
+    }
+  }
+}

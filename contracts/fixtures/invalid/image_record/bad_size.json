@@ -1,0 +1,40 @@
+{
+  "step_id": "01a19a60-286c-72ab-983e-9f11ae128ea9",
+  "operation": "image.generate",
+  "provider": "openai",
+  "model": "gpt-image-2.5-flare",
+  "size": "large",
+  "quality": "low",
+  "background": "opaque",
+  "images": 1,
+  "usage": {
+    "input_tokens": 52,
+    "output_tokens": 4160,
+    "input_text_tokens": 52,
+    "input_image_tokens": 0
+  },
+  "usd_estimate": "0.125060",
+  "moderation": {
+    "status": "passed",
+    "level": "auto",
+    "note": "contract fixture, not provider output"
+  },
+  "prompt": {
+    "sha256": "f2506ee455ae05d79767d11dfb2305ce157797c3395890ef2bd5af14b3e3fc63",
+    "text": "A red square on white, flat illustration",
+    "ref": "design_spec:fixture"
+  },
+  "reference_asset_ids": [],
+  "mask_asset_id": null,
+  "outputs": [
+    {
+      "index": 0,
+      "mime": "image/png",
+      "width": 8,
+      "height": 8,
+      "sha256": "b01c958284c8e0802104c777a83af53c27e18250d71de76cea2d3fe284417f89",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAEklEQVR4nGM4YaPxHx9mGBkKAH4RisHbjBw6AAAAAElFTkSuQmCC"
+    }
+  ],
+  "idempotency_key": "image:01a19a60-286c-72ab-983e-9f11ae128ea9:1"
+}

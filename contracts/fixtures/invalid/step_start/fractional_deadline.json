@@ -1,0 +1,54 @@
+{
+  "run_id": "019a4b2c-7d10-7a3e-9f00-1c2d3e4f5a60",
+  "step_id": "019a4b2c-7d11-7b4f-8e01-2d3e4f5a6b71",
+  "role_key": "researcher",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "prompt_version": null,
+  "capability_token": "fixture.not-a-real-token.signature",
+  "context_pack_id": "019a4b2c-7d12-7c50-9d02-3e4f5a6b7c82",
+  "brief": "Find the occasions in the next 45 days that matter to this client, with sources.",
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "summary_for_next_role",
+      "output",
+      "evidence",
+      "confidence",
+      "open_questions",
+      "requests"
+    ],
+    "properties": {
+      "summary_for_next_role": {
+        "type": "string"
+      },
+      "output": {
+        "type": "object"
+      },
+      "evidence": {
+        "type": "array"
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "open_questions": {
+        "type": "array"
+      },
+      "requests": {
+        "type": "array"
+      }
+    }
+  },
+  "limits": {
+    "max_turns": 30,
+    "max_budget_usd": 4,
+    "image_budget_usd": 0,
+    "deadline_s": 1.5
+  },
+  "agents": {}
+}

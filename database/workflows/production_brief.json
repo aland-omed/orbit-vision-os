@@ -1,0 +1,65 @@
+{
+  "key": "production_brief",
+  "version": 1,
+  "name": "Production brief",
+  "budget_usd": "1.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "brief",
+      "role": "producer",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "production:write"
+      ],
+      "brief": "Turn the approved script package named in the run trigger (script_package_artifact_id, else the client's most recent approved script_package artifact; if none exists write nothing and say so) into one production_brief artifact: a shot list with a stable id per shot, the storyboard frames, mood board references with a note each, lighting notes, camera notes, location, props, a schedule with the shoot date from the trigger when given, the deliverables with kind and format, and the upload target. Use only the script, the approved facts and the brand kit; do not invent locations, people or dates. Capacity and people are assigned by code, not by you. If the run trigger names a shoot work item, an assignee and a date (work_item_id, assignee_user_id, scheduled_on, shoot_days), read capacity with capacity_read and book it with production_assign once the brief exists; the platform refuses overbooking and blocks your step, so never try to work around a refusal.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "brief_artifact_id",
+          "script_artifact_id",
+          "shots"
+        ],
+        "properties": {
+          "brief_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "script_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "shots": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 10,
+        "max_budget_usd": "1.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      }
+    }
+  ]
+}

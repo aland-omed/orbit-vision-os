@@ -1,0 +1,285 @@
+{
+  "key": "ads_review",
+  "version": 1,
+  "name": "Ads review",
+  "budget_usd": "6.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "read",
+      "role": "ads_analyst",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "ads:read"
+      ],
+      "brief": "Read the client's campaigns with ads_read: figures, the authorized ceilings and the anomalies flagged by code. Do not recompute anomalies. Report which campaigns you read, the flagged anomalies and the source of the data. A recorded_fixture source is sample data, not real performance; say so. If there are no campaigns, say so and stop.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaigns_read",
+          "anomalies",
+          "sources",
+          "notes"
+        ],
+        "properties": {
+          "campaigns_read": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "anomalies": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "campaign_id",
+                "flag",
+                "detail"
+              ],
+              "properties": {
+                "campaign_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "flag": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "detail": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "enum": [
+                "live",
+                "recorded_fixture"
+              ]
+            }
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 8,
+        "max_budget_usd": "1.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      }
+    },
+    {
+      "key": "recommend",
+      "role": "ads_analyst",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "input_from": [
+        "read"
+      ],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "artifact:write",
+        "ads:read"
+      ],
+      "brief": "From the read step's handoff and a fresh ads_read, write one report artifact of recommendations: for each finding the figures with their sources, the recommended change (budget_change, pause, resume or none) and a confidence. Recommend a budget increase only within the authorized ceiling shown by ads_read. You propose nothing yet and change nothing. Use only figures from tool results.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report_artifact_id",
+          "recommendations"
+        ],
+        "properties": {
+          "report_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "recommendations": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "campaign_id",
+                "kind",
+                "to_daily_budget",
+                "reason"
+              ],
+              "properties": {
+                "campaign_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "budget_change",
+                    "pause",
+                    "resume",
+                    "none"
+                  ]
+                },
+                "to_daily_budget": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 14
+                },
+                "reason": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "2.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      }
+    },
+    {
+      "key": "propose",
+      "role": "ads_analyst",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "recommend"
+      ],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "artifact:write",
+        "ads:read",
+        "ads:propose",
+        "approval:request"
+      ],
+      "brief": "For each recommendation of kind other than none that you stand behind, call ads_propose_change once with the campaign, kind, new daily budget when it is a budget change, and a reason that cites figures. The platform checks the owner's ceiling and standing policy in code and opens an approval row; a refusal (ceiling_exceeded, no_policy, no_ceiling) is final, so record it and do not retry in another form. Nothing is applied: the owner approves and applies each change, and applying re-checks everything. Write one report artifact listing the proposed changes and the refusals and submit it with approval_request for the step's gate.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proposed",
+          "refused",
+          "change_set_artifact_id"
+        ],
+        "properties": {
+          "proposed": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "change_id",
+                "campaign_id",
+                "kind",
+                "status"
+              ],
+              "properties": {
+                "change_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "campaign_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "budget_change",
+                    "pause",
+                    "resume"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              }
+            }
+          },
+          "refused": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "campaign_id",
+                "code"
+              ],
+              "properties": {
+                "campaign_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "code": {
+                  "type": "string",
+                  "maxLength": 60
+                }
+              }
+            }
+          },
+          "change_set_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 10,
+        "max_budget_usd": "2.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "approval:ad_change",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      },
+      "revision_rounds": 2
+    }
+  ]
+}

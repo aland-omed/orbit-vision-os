@@ -1,0 +1,15 @@
+{
+  "_fixture": "FIXTURE, NOT A REAL PROVIDER RECORDING. Shape of a moderation_blocked error as documented in the image generation guide (error.code, error.moderation_details.moderation_stage and categories).",
+  "error": {
+    "message": "Your request was rejected by the safety system.",
+    "type": "image_generation_user_error",
+    "param": null,
+    "code": "moderation_blocked",
+    "moderation_details": {
+      "moderation_stage": "input",
+      "categories": [
+        "violence"
+      ]
+    }
+  }
+}

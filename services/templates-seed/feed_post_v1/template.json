@@ -1,0 +1,25 @@
+{
+  "key": "feed_post_v1",
+  "title": "Feed post",
+  "kind": "feed_post",
+  "sizes": [
+    {
+      "w": 1080,
+      "h": 1080
+    },
+    {
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "w": 1080,
+      "h": 1920
+    }
+  ],
+  "scale": 2,
+  "locales": [
+    "ckb",
+    "ar",
+    "en"
+  ]
+}

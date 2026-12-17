@@ -1,0 +1,905 @@
+{
+    "_note": "Illustrative sample responses in the documented Page post insights shape. Values are synthetic, not real performance.",
+    "samples": [
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 226
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 328
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 20
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 390
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 23
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 12
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 410
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 25
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 12
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 250
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 15
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 364
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 22
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 11
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 432
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 26
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 455
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 27
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 215
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 6
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 312
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 19
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 371
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 22
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 11
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 390
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 23
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 12
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 237
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 344
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 21
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 409
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 25
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 12
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 430
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 26
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 245
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 15
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 356
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 21
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 11
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 423
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 25
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 445
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 27
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 231
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 336
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 20
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 399
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 24
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 12
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "post_impressions_unique",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 420
+                            }
+                        ],
+                        "title": "post_impressions_unique",
+                        "id": "fixture/post_impressions_unique/lifetime"
+                    },
+                    {
+                        "name": "post_engaged_users",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 25
+                            }
+                        ],
+                        "title": "post_engaged_users",
+                        "id": "fixture/post_engaged_users/lifetime"
+                    },
+                    {
+                        "name": "post_clicks",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "post_clicks",
+                        "id": "fixture/post_clicks/lifetime"
+                    }
+                ]
+            }
+        }
+    ]
+}

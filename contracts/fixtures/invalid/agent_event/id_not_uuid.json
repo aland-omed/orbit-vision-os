@@ -1,0 +1,16 @@
+{
+  "id": "event-1",
+  "type": "tool.invoked",
+  "occurred_at": "2026-11-02T10:00:00.000Z",
+  "run_id": "019a4b2c-7d10-7a3e-9f00-1c2d3e4f5a60",
+  "step_id": "019a4b2c-7d11-7b4f-8e01-2d3e4f5a6b71",
+  "session_id": "5a1c0e4e-3c0a-4c5e-9a2a-6c1f3d2b9e10",
+  "actor": "role:researcher",
+  "summary": "context_read returned",
+  "payload": {
+    "tool": "mcp__orbit__context_read",
+    "ok": true,
+    "duration_ms": 42
+  },
+  "source": "agent_sdk_hook"
+}

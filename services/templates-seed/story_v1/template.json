@@ -1,0 +1,29 @@
+{
+  "key": "story_v1",
+  "title": "Story",
+  "kind": "story",
+  "sizes": [
+    {
+      "w": 1080,
+      "h": 1080
+    },
+    {
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "w": 1080,
+      "h": 1920
+    }
+  ],
+  "scale": 2,
+  "locales": [
+    "ckb",
+    "ar",
+    "en"
+  ],
+  "safe_zones": {
+    "top_px_at_1920": 250,
+    "bottom_px_at_1920": 345
+  }
+}

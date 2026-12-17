@@ -1,0 +1,40 @@
+{
+  "name": "@orbit/agent",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "proofs": "vitest run src/live",
+    "lint": "node tools/eslint/node_modules/eslint/bin/eslint.js --config tools/eslint/eslint.config.js .",
+    "format": "node tools/eslint/node_modules/prettier/bin/prettier.cjs --write \"src/**/*.ts\" \"scripts/**/*.ts\" tools/eslint/eslint.config.js",
+    "format:check": "node tools/eslint/node_modules/prettier/bin/prettier.cjs --check \"src/**/*.ts\" \"scripts/**/*.ts\" tools/eslint/eslint.config.js",
+    "tools:install": "npm --prefix tools/eslint ci",
+    "codex": "node --env-file-if-exists=.env --import tsx src/codex/main.ts",
+    "codex:dev": "tsx watch --env-file-if-exists=.env src/codex/main.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.316",
+    "@hono/node-server": "2.1.5",
+    "@openai/codex-sdk": "0.166.0",
+    "hono": "4.13.16",
+    "ioredis": "6.0.0",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  }
+}

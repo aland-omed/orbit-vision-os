@@ -1,0 +1,29 @@
+{
+    "_note": "Illustrative sample campaigns in the shape the Meta Marketing API reader returns. Values are synthetic, not real performance.",
+    "campaigns": [
+        {
+            "external_id": "120210000000001",
+            "name": "Reels - awareness",
+            "status": "active",
+            "daily_budget": "15.00",
+            "metrics": {
+                "spend": 300.0,
+                "clicks": 520,
+                "impressions": 41000,
+                "conversions": 9.0
+            }
+        },
+        {
+            "external_id": "120210000000002",
+            "name": "Offer - conversions",
+            "status": "active",
+            "daily_budget": "10.00",
+            "metrics": {
+                "spend": 180.0,
+                "clicks": 260,
+                "impressions": 12000,
+                "conversions": 14.0
+            }
+        }
+    ]
+}

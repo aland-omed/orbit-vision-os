@@ -1,0 +1,10 @@
+web: env PHP_CLI_SERVER_WORKERS=8 php artisan serve --host=127.0.0.1 --port=8000 --no-reload
+horizon: php artisan horizon
+reverb: php artisan reverb:start --host=127.0.0.1 --port=8080
+scheduler: php artisan orbit:recover; exec php artisan schedule:work
+vite: npm --prefix frontend run dev
+agent: npm --prefix services/agent run dev
+render: npm --prefix services/render run dev
+events: php artisan orbit:events:consume
+director: php artisan orbit:director:consume
+codex: npm --prefix services/agent run codex:dev

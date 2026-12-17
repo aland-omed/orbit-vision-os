@@ -1,0 +1,252 @@
+{
+  "key": "monthly_report",
+  "version": 1,
+  "name": "Monthly report",
+  "budget_usd": "4.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "snapshot",
+      "role": "ads_analyst",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "ads:read"
+      ],
+      "brief": "Read the month named in the run trigger (month: YYYY-MM) with report_read. The snapshot is built by code from stored rows; you add no figures. Report the report id, the month, the share of the data that is recorded_fixture sample data rather than live reads, and the caveats a reader needs (test-mode publications were not posted; missing data is missing, not zero).",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report_id",
+          "month",
+          "confidence",
+          "caveats"
+        ],
+        "properties": {
+          "report_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "caveats": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 8,
+        "max_budget_usd": "1.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      }
+    },
+    {
+      "key": "narrative",
+      "role": "ads_analyst",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "snapshot"
+      ],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "artifact:write",
+        "ads:read"
+      ],
+      "brief": "Write the monthly narrative as one report artifact: sections (summary, content, advertising, lessons) where every statement cites a figure from report_read and its source, and each section states its confidence. Say plainly where data is sample data or an account is in test mode. Do not invent a trend, a cause or a benchmark.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "narrative_artifact_id",
+          "sections"
+        ],
+        "properties": {
+          "narrative_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "sections": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 10,
+        "max_budget_usd": "1.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      }
+    },
+    {
+      "key": "review",
+      "role": "reviewer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "narrative"
+      ],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read"
+      ],
+      "brief": "Check the narrative artifact against its own cited figures and the handoff caveats. Verdict pass when every statement is supported and sample or test-mode data is labelled; revise with findings otherwise; block when the report presents sample data as real or test-mode content as published. You write nothing and approve nothing.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verdict",
+          "findings"
+        ],
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "revise",
+              "block"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "severity",
+                "issue"
+              ],
+              "properties": {
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "issue": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 6,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "0.00",
+        "deadline_s": 300
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      }
+    },
+    {
+      "key": "finalize",
+      "role": "ads_analyst",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "narrative",
+        "review"
+      ],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "artifact:write",
+        "ads:read",
+        "approval:request"
+      ],
+      "brief": "Apply the reviewer's findings that hold as a new version of the narrative artifact (parent_id set to it) and submit it with approval_request for the step's gate. A block verdict means submit nothing and explain. The owner's approval covers this narrative only: the client pack still needs the report's own approval on the Reports page, and nothing is sent to the client.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report_artifact_id",
+          "report_id",
+          "submitted"
+        ],
+        "properties": {
+          "report_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "report_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "submitted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 8,
+        "max_budget_usd": "0.90",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "approval:report",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 2
+      },
+      "revision_rounds": 2
+    }
+  ]
+}

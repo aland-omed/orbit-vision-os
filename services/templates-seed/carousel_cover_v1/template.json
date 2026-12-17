@@ -1,0 +1,25 @@
+{
+  "key": "carousel_cover_v1",
+  "title": "Carousel cover",
+  "kind": "carousel_cover",
+  "sizes": [
+    {
+      "w": 1080,
+      "h": 1080
+    },
+    {
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "w": 1080,
+      "h": 1920
+    }
+  ],
+  "scale": 2,
+  "locales": [
+    "ckb",
+    "ar",
+    "en"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "card_id": "3c9e2a71-5b4d-4e8f-a1c2-7d6e5f4a3b21",
+  "type": "run",
+  "turn_id": "0b6f3c1e-8a4d-4f6e-9c2b-5d7e1f3a9b20",
+  "created_at": "2026-11-02T10:15:30.000000Z",
+  "source": {
+    "tool": "run_create"
+  },
+  "action": "created",
+  "run": {
+    "id": "7e1d2c3b-4a5f-4e6d-8c7b-9a0b1c2d3e4f",
+    "client_id": "1f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5b",
+    "client_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "definition_key": "occasion_brief",
+    "status": "queued",
+    "outcome": null,
+    "created_at": "2026-11-02T10:15:29.000000Z",
+    "steps": [
+      {
+        "id": "8f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5c",
+        "key": "research",
+        "role_key": "researcher",
+        "status": "queued",
+        "attempt": 1,
+        "awaiting_approval_kind": null
+      }
+    ]
+  }
+}

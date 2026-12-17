@@ -1,0 +1,29 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "params": {
+    "headline": {
+      "text": "أهلاً بكم في مطعم المشرق",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "body": {
+      "text": "طعام صحي غني بالفيتامينات، كل يوم من الساعة 10 صباحاً حتى 11 مساءً (بسعر مناسب للجميع).",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "cta": {
+      "text": "اطلب الآن",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "brand": {
+      "text": "مطعم المشرق",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "layout": {
+      "logo_position": "end"
+    }
+  }
+}

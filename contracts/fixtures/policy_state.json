@@ -1,0 +1,12 @@
+{
+    "ai_paused": false,
+    "client_paused": false,
+    "web_domains": [
+        "gov.krd",
+        "kurdistan24.net",
+        "rudaw.net",
+        "964media.com",
+        "shafaq.com",
+        "rojhalat-kitchen.example"
+    ]
+}

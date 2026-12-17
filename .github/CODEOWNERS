@@ -1,0 +1,9 @@
+# Every change needs a review from a maintainer. With branch protection's
+# "Require review from Code Owners" on, nothing merges into main without one.
+*                       @aland-omed
+
+# Security-critical areas: changes here get extra scrutiny.
+/app/Modules/Policy/    @aland-omed
+/database/migrations/   @aland-omed
+/services/agent/src/tools/ @aland-omed
+/.github/               @aland-omed

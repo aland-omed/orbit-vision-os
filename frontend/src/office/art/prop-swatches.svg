@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -24 32 30" width="32" height="30">
+<!-- Creative Director: a fan of colour swatches. Anchor (0,0) is the floor point under the piece. Double-brace tokens are filled at load. -->
+<defs><radialGradient id="ao"><stop offset="0" stop-color="#000" stop-opacity="0.9"/><stop offset="0.6" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="0" cy="1" rx="11" ry="4" fill="url(#ao)" opacity="0.35"/><g transform="translate(0,-3)"><rect x="-2" y="-14" width="4" height="14" rx="1.5" fill="#B7A28C" transform="rotate(-35)"/><rect x="-2" y="-14" width="4" height="14" rx="1.5" fill="#8F9EAE" transform="rotate(-12)"/><rect x="-2" y="-14" width="4" height="14" rx="1.5" fill="#A88F9A" transform="rotate(12)"/><rect x="-2" y="-14" width="4" height="14" rx="1.5" fill="#9AA58E" transform="rotate(35)"/><circle cx="0" cy="0" r="1.6" fill="#8A93A0"/></g>
+</svg>

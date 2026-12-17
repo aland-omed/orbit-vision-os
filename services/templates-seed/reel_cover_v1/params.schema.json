@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orbit:template:reel_cover_v1:params",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tag",
+    "title",
+    "brand"
+  ],
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "lang",
+        "dir"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "lang": {
+          "type": "string",
+          "enum": [
+            "ckb",
+            "ar",
+            "en"
+          ]
+        },
+        "dir": {
+          "type": "string",
+          "enum": [
+            "rtl",
+            "ltr"
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "tag": {
+      "$ref": "#/$defs/slot"
+    },
+    "title": {
+      "$ref": "#/$defs/slot"
+    },
+    "brand": {
+      "$ref": "#/$defs/slot"
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "logo_position": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "center"
+          ]
+        },
+        "product_slot": {
+          "type": "boolean"
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    }
+  }
+}

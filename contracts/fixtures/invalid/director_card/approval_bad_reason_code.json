@@ -1,0 +1,33 @@
+{
+  "card_id": "3c9e2a71-5b4d-4e8f-a1c2-7d6e5f4a3b22",
+  "type": "approval",
+  "turn_id": "0b6f3c1e-8a4d-4f6e-9c2b-5d7e1f3a9b20",
+  "created_at": "2026-11-02T10:15:30.000000Z",
+  "source": {
+    "tool": "approval_request"
+  },
+  "approval": {
+    "id": "9a3f4e5d-6c7b-4a89-9b0c-1d2e3f4a5b6c",
+    "kind": "strategy",
+    "status": "pending",
+    "run_id": "7e1d2c3b-4a5f-4e6d-8c7b-9a0b1c2d3e4f",
+    "step_id": "8f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5d",
+    "step_key": "strategy",
+    "role_key": "strategist",
+    "client_id": "1f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5b",
+    "client_name": "Rojhalat Kitchen",
+    "round": 1,
+    "summary": "Occasion strategy for Newroz, ready for review.",
+    "created_at": "2026-11-02T10:40:00.000000Z"
+  },
+  "actions": [
+    "approve",
+    "reject",
+    "revise"
+  ],
+  "reason_codes": [
+    "too_expensive"
+  ],
+  "concepts": null,
+  "design": null
+}

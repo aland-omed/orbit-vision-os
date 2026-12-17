@@ -1,0 +1,21 @@
+{
+  "tag": {
+    "text": "ڤیدیۆی 3",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "title": {
+    "text": "نهێنییەکانی ڕۆنی زەیتوون بۆ دڵ",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "brand": {
+    "text": "ئۆربیت Vision",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "layout": {
+    "logo_position": "start",
+    "product_slot": true
+  }
+}

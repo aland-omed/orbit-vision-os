@@ -1,0 +1,345 @@
+{
+  "key": "client_onboarding",
+  "version": 1,
+  "name": "Client onboarding",
+  "budget_usd": "12.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "intake",
+      "role": "account_lead",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read"
+      ],
+      "brief": "Take stock of what the owner gave for this client's onboarding. List the client's documents with document_read (no id) and say for each whether it has readable extracted text; list the web addresses from the run trigger. Do not read page content, fetch anything or propose anything in this step. Report ready=true only when at least one document is readable or at least one address was given.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "documents",
+          "urls",
+          "readable_documents",
+          "ready"
+        ],
+        "properties": {
+          "documents": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "status",
+                "has_text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "has_text": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "urls": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          "readable_documents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "ready": {
+            "type": "boolean"
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 8,
+        "max_budget_usd": "1.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "facts_proposed",
+      "role": "account_lead",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "intake"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "web:read",
+        "knowledge:propose"
+      ],
+      "brief": "Read the client's readable documents (document_read, delegating long ones to fact_extractor) and fetch each web address the owner named in the run trigger (web_fetch; a denied host is reported, not worked around). Propose every well-sourced fact about the client with knowledge_propose_fact, citing the document id or the source_id of your own fetch with a locator. Check candidates from fact_extractor against the document before proposing. Everything you propose stays suspected until the owner decides. Report what you read and fetched, and the facts you proposed with the ids the tool returned.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "documents_read",
+          "urls_fetched",
+          "facts_proposed",
+          "coverage"
+        ],
+        "properties": {
+          "documents_read": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "document_id",
+                "facts_proposed",
+                "readable"
+              ],
+              "properties": {
+                "document_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "facts_proposed": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 80
+                },
+                "readable": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "urls_fetched": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "source_id",
+                "fetched_at",
+                "status"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "source_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 64
+                },
+                "fetched_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+                },
+                "status": {
+                  "enum": [
+                    "fetched",
+                    "denied",
+                    "failed"
+                  ]
+                }
+              }
+            }
+          },
+          "facts_proposed": {
+            "type": "array",
+            "maxItems": 80,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fact_id",
+                "subject",
+                "attribute",
+                "source_ref"
+              ],
+              "properties": {
+                "fact_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "subject": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "attribute": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "documents",
+              "web_fetch"
+            ],
+            "properties": {
+              "documents": {
+                "enum": [
+                  "used",
+                  "none",
+                  "unreadable"
+                ]
+              },
+              "web_fetch": {
+                "enum": [
+                  "used",
+                  "denied",
+                  "not_used"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 20,
+        "max_budget_usd": "3.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1200
+      },
+      "gate": "approval:facts",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "brand_kit_draft",
+      "role": "account_lead",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "facts_proposed"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "knowledge:propose"
+      ],
+      "brief": "From the facts the owner approved (knowledge_search) and the client's documents (document_read), propose one draft brand kit with knowledge_propose_brand_kit: named hex colors, named typography, the tone in plain words, restrictions, disclaimers and the languages the client uses. Use only what the sources state or the approved facts give; list what you could not support in gaps. If the sources give nothing to build a kit from, propose nothing, return brand_kit_id null and explain in gaps.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "brand_kit_id",
+          "based_on",
+          "gaps"
+        ],
+        "properties": {
+          "brand_kit_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "based_on": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "id"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "fact",
+                    "document"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              }
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "2.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "approval:brand_kit",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    }
+  ]
+}

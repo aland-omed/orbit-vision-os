@@ -1,0 +1,176 @@
+/* story_v1. Sizes come from the viewport: 1 unit = 1/1080 of the shorter side. */
+:root {
+  --brand-primary: #e8b04b;
+  --brand-background: #121417;
+  --brand-text: #f4efe6;
+  --brand-muted: #a9a294;
+  --unit: calc(min(100vw, 100vh) / 1080);
+  --k: 1;
+}
+
+/* Near-square canvases (1:1) get tighter type so the reserved regions still fit. */
+@media (min-aspect-ratio: 9/10) {
+  :root {
+    --k: 0.74;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  inline-size: 100vw;
+  block-size: 100vh;
+  background: var(--brand-background);
+  color: var(--brand-text);
+}
+
+body {
+  font-family: "Inter", "Vazirmatn", "Noto Sans Arabic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+[dir="rtl"],
+:lang(ckb),
+:lang(ar) {
+  font-family: "Vazirmatn", "Noto Naskh Arabic", "Noto Sans Arabic", "Inter", sans-serif;
+}
+
+[data-param] {
+  unicode-bidi: plaintext;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+/* Reserved regions. They hold no image: asset binding is not available yet, so a region is a
+   labelled-by-shape placeholder (dashed outline) shown only when layout asks for it. */
+[data-asset-slot] {
+  display: none;
+}
+
+html[data-logo-position] [data-asset-slot="logo"] {
+  display: block;
+  flex: none;
+  inline-size: calc(220 * var(--unit));
+  block-size: calc(88 * var(--unit));
+  border: calc(3 * var(--unit)) dashed var(--brand-muted);
+  border-radius: calc(16 * var(--unit));
+}
+
+html[data-product-slot="on"] [data-asset-slot="product"] {
+  display: block;
+  flex: 1 1 0;
+  min-block-size: calc(150 * var(--unit));
+  border: calc(3 * var(--unit)) dashed var(--brand-muted);
+  border-radius: calc(32 * var(--unit));
+  background: color-mix(in srgb, var(--brand-muted) 12%, transparent);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: calc(32 * var(--unit));
+}
+
+.top > :first-child {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.top > [data-asset-slot="logo"] {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+html[data-logo-position="start"] .top > [data-asset-slot="logo"] {
+  grid-column: 1;
+  justify-self: start;
+}
+
+html[data-logo-position="start"] .top > :first-child:not([data-asset-slot]) {
+  grid-column: 3;
+  justify-self: end;
+}
+
+html[data-logo-position="center"] .top > [data-asset-slot="logo"] {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.rule {
+  inline-size: calc(120 * var(--unit));
+  block-size: calc(10 * var(--unit));
+  border-radius: calc(5 * var(--unit));
+  background: var(--brand-primary);
+}
+
+html[data-logo-position="center"] .top > .rule {
+  display: none;
+}
+
+.pill {
+  color: var(--brand-background);
+  background: var(--brand-primary);
+  border-radius: calc(999 * var(--unit));
+}
+
+/* Safe zones: Stories overlays cover the top ~13% and the bottom ~18% of a 9:16 frame. */
+.story {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding-block-start: max(13vh, calc(72 * var(--unit) * var(--k)));
+  padding-block-end: max(18vh, calc(88 * var(--unit) * var(--k)));
+  padding-inline: calc(96 * var(--unit));
+  gap: calc(36 * var(--unit) * var(--k));
+}
+
+.story__headline {
+  font-size: calc(104 * var(--unit) * var(--k));
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.story__headline:lang(ckb),
+.story__headline:lang(ar) {
+  line-height: 1.5;
+}
+
+.story__body {
+  font-size: calc(44 * var(--unit) * var(--k));
+  line-height: 1.55;
+  color: var(--brand-muted);
+}
+
+.story__body:lang(ckb),
+.story__body:lang(ar) {
+  line-height: 1.85;
+}
+
+.story__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(32 * var(--unit));
+}
+
+.story__cta {
+  font-size: calc(40 * var(--unit) * var(--k));
+  font-weight: 700;
+  padding-block: calc(20 * var(--unit));
+  padding-inline: calc(44 * var(--unit));
+}
+
+.story__brand {
+  font-size: calc(32 * var(--unit) * var(--k));
+  font-weight: 600;
+  color: var(--brand-muted);
+}

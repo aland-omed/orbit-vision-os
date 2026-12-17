@@ -1,0 +1,30 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "params": {
+    "title": {
+      "text": "5 طرق لحياة أكثر صحة",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "subtitle": {
+      "text": "دليل الفيتامينات والتغذية اليومية لعائلتك",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "swipe": {
+      "text": "اسحب للمزيد",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "brand": {
+      "text": "أوربت فيجن",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "layout": {
+      "logo_position": "end",
+      "product_slot": true
+    }
+  }
+}

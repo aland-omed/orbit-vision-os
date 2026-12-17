@@ -1,0 +1,44 @@
+{
+    "_note": "Illustrative sample campaigns in the shape the Google Ads reader returns. Values are synthetic, not real performance.",
+    "campaigns": [
+        {
+            "external_id": "1001",
+            "name": "Ramadan menu - search",
+            "status": "enabled",
+            "daily_budget": "20.00",
+            "metrics": {
+                "spend": 412.5,
+                "clicks": 640,
+                "impressions": 15200,
+                "conversions": 31.0,
+                "budget_resource": "customers/1234567890/campaignBudgets/501"
+            }
+        },
+        {
+            "external_id": "1002",
+            "name": "Brand - search",
+            "status": "enabled",
+            "daily_budget": "8.00",
+            "metrics": {
+                "spend": 160.0,
+                "clicks": 410,
+                "impressions": 5200,
+                "conversions": 22.0,
+                "budget_resource": "customers/1234567890/campaignBudgets/502"
+            }
+        },
+        {
+            "external_id": "1003",
+            "name": "Delivery - display",
+            "status": "paused",
+            "daily_budget": "12.00",
+            "metrics": {
+                "spend": 240.0,
+                "clicks": 90,
+                "impressions": 64000,
+                "conversions": 0.0,
+                "budget_resource": "customers/1234567890/campaignBudgets/503"
+            }
+        }
+    ]
+}

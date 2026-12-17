@@ -1,0 +1,44 @@
+{
+  "structured_output": {
+    "summary_for_next_role": "Three local competitors post daily Reels; none post in Sorani.",
+    "output": {
+      "findings": []
+    },
+    "evidence": [
+      {
+        "kind": "source",
+        "id": "01a19a60-286c-72ab-983e-9f11ae128ea9"
+      }
+    ],
+    "confidence": "medium",
+    "open_questions": [],
+    "requests": []
+  },
+  "usage": {
+    "input_tokens": 18234,
+    "output_tokens": 2210,
+    "cache_read_input_tokens": 9000,
+    "cache_creation_input_tokens": 1200
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 15234,
+      "outputTokens": 1910,
+      "cacheReadInputTokens": 9000,
+      "cacheCreationInputTokens": 1200,
+      "webSearchRequests": 0,
+      "costUSD": 0.0912
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 3000,
+      "outputTokens": 300,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0041
+    }
+  },
+  "total_cost_usd_estimate": -1,
+  "num_turns": 7,
+  "session_id": "5a1c0e4e-3c0a-4c5e-9a2a-6c1f3d2b9e10"
+}

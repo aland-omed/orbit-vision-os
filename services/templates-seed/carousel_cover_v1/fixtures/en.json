@@ -1,0 +1,30 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "params": {
+    "title": {
+      "text": "5 ways to a healthier life",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "subtitle": {
+      "text": "A daily guide to vitamins and nutrition for your family",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "swipe": {
+      "text": "Swipe for more",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "Orbit Vision",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "layout": {
+      "logo_position": "center",
+      "product_slot": true
+    }
+  }
+}

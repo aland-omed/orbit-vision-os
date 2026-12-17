@@ -1,0 +1,972 @@
+{
+  "key": "carousel",
+  "version": 2,
+  "name": "Carousel",
+  "budget_usd": "7.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "plan",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "consult:ask"
+      ],
+      "brief": "Plan one carousel (a cover and three slides) for this client from the approved copy: choose a carousel_cover and a carousel_slide template that have passing versions (the context pack lists the templates), say which part of the approved copy each slide carries (a reference such as its frame or paragraph, never new text), the locales and sizes, and whether the cover or a slide shows imagery. The plan is your output only; the cover and slide steps write the specs. The approved copy to place is the client's most recent approved script_package, script or copy artifact (artifact_read), or the one the run trigger's note names; if none is approved, write nothing and say so in open_questions.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "copy_artifact_id",
+          "cover_template_key",
+          "slide_template_key",
+          "locales",
+          "sizes",
+          "imagery_planned",
+          "slides"
+        ],
+        "properties": {
+          "copy_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "cover_template_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "slide_template_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "locales": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          },
+          "sizes": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]{2,4}x[0-9]{2,4}$"
+            }
+          },
+          "imagery_planned": {
+            "type": "boolean"
+          },
+          "slides": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "n",
+                "copy_ref",
+                "uses_imagery"
+              ],
+              "properties": {
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "copy_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "uses_imagery": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 10,
+        "max_budget_usd": "0.70",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "imagery",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "plan"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "image:generate"
+      ],
+      "brief": "Generate imagery for the carousel only if the plan says the cover or a slide shows it: at most two draft candidates with image_generate (imagery only: no text, logo or layout in the prompt) and choose one. If no imagery is planned, or image generation is in labelled test mode (not_configured) or its budget is spent, generate nothing and say which in image_status. Never describe an image you were not given an asset id for.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "design_spec_artifact_id",
+          "image_status",
+          "candidates",
+          "chosen_asset_id",
+          "usd_estimate_total"
+        ],
+        "properties": {
+          "design_spec_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "image_status": {
+            "enum": [
+              "generated",
+              "not_requested",
+              "not_configured",
+              "budget_exhausted",
+              "moderation_blocked",
+              "failed"
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "asset_id",
+                "stage",
+                "usd_estimate"
+              ],
+              "properties": {
+                "asset_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "stage": {
+                  "enum": [
+                    "draft",
+                    "final"
+                  ]
+                },
+                "usd_estimate": {
+                  "type": "string",
+                  "maxLength": 20
+                }
+              }
+            }
+          },
+          "chosen_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "usd_estimate_total": {
+            "type": "string",
+            "maxLength": 20
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 10,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "1.50",
+        "deadline_s": 1200
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "cover",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "plan",
+        "imagery"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "render:use"
+      ],
+      "brief": "Write the design spec of the carousel cover (a carousel_cover template, the plan's headline) and compose it with render_compose. Use the imagery the imagery step chose if the plan says the cover shows it. Text is the approved copy, copied exactly. Report the job and any warning that remains.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "design_spec_artifact_id",
+          "jobs",
+          "warnings",
+          "unresolved_defects"
+        ],
+        "properties": {
+          "design_spec_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "jobs": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "job_id",
+                "locale",
+                "status",
+                "outputs",
+                "error_code"
+              ],
+              "properties": {
+                "job_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "locale": {
+                  "enum": [
+                    "en",
+                    "ckb",
+                    "ar"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "succeeded",
+                    "failed"
+                  ]
+                },
+                "outputs": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "size",
+                      "asset_id"
+                    ],
+                    "properties": {
+                      "size": {
+                        "type": "string",
+                        "pattern": "^[0-9]{2,4}x[0-9]{2,4}$"
+                      },
+                      "asset_id": {
+                        "type": "string",
+                        "maxLength": 64
+                      }
+                    }
+                  }
+                },
+                "error_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 40
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "unresolved_defects": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1500
+      },
+      "gate": "none",
+      "parallel_group": "slides",
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "slide_1",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "plan",
+        "imagery"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "render:use"
+      ],
+      "brief": "Write the design spec of slide 1 of the carousel (a carousel_slide template, the plan's text for slide 1) and compose it with render_compose. Text is the approved copy, copied exactly. Report the job and any warning that remains.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "design_spec_artifact_id",
+          "jobs",
+          "warnings",
+          "unresolved_defects"
+        ],
+        "properties": {
+          "design_spec_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "jobs": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "job_id",
+                "locale",
+                "status",
+                "outputs",
+                "error_code"
+              ],
+              "properties": {
+                "job_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "locale": {
+                  "enum": [
+                    "en",
+                    "ckb",
+                    "ar"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "succeeded",
+                    "failed"
+                  ]
+                },
+                "outputs": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "size",
+                      "asset_id"
+                    ],
+                    "properties": {
+                      "size": {
+                        "type": "string",
+                        "pattern": "^[0-9]{2,4}x[0-9]{2,4}$"
+                      },
+                      "asset_id": {
+                        "type": "string",
+                        "maxLength": 64
+                      }
+                    }
+                  }
+                },
+                "error_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 40
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "unresolved_defects": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1500
+      },
+      "gate": "none",
+      "parallel_group": "slides",
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "slide_2",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "plan",
+        "imagery"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "render:use"
+      ],
+      "brief": "Write the design spec of slide 2 of the carousel (a carousel_slide template, the plan's text for slide 2) and compose it with render_compose. Text is the approved copy, copied exactly. Report the job and any warning that remains.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "design_spec_artifact_id",
+          "jobs",
+          "warnings",
+          "unresolved_defects"
+        ],
+        "properties": {
+          "design_spec_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "jobs": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "job_id",
+                "locale",
+                "status",
+                "outputs",
+                "error_code"
+              ],
+              "properties": {
+                "job_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "locale": {
+                  "enum": [
+                    "en",
+                    "ckb",
+                    "ar"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "succeeded",
+                    "failed"
+                  ]
+                },
+                "outputs": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "size",
+                      "asset_id"
+                    ],
+                    "properties": {
+                      "size": {
+                        "type": "string",
+                        "pattern": "^[0-9]{2,4}x[0-9]{2,4}$"
+                      },
+                      "asset_id": {
+                        "type": "string",
+                        "maxLength": 64
+                      }
+                    }
+                  }
+                },
+                "error_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 40
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "unresolved_defects": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1500
+      },
+      "gate": "none",
+      "parallel_group": "slides",
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "slide_3",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "plan",
+        "imagery"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "render:use"
+      ],
+      "brief": "Write the design spec of slide 3 of the carousel (a carousel_slide template, the plan's text for slide 3) and compose it with render_compose. Text is the approved copy, copied exactly. Report the job and any warning that remains.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "design_spec_artifact_id",
+          "jobs",
+          "warnings",
+          "unresolved_defects"
+        ],
+        "properties": {
+          "design_spec_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "jobs": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "job_id",
+                "locale",
+                "status",
+                "outputs",
+                "error_code"
+              ],
+              "properties": {
+                "job_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "locale": {
+                  "enum": [
+                    "en",
+                    "ckb",
+                    "ar"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "succeeded",
+                    "failed"
+                  ]
+                },
+                "outputs": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "size",
+                      "asset_id"
+                    ],
+                    "properties": {
+                      "size": {
+                        "type": "string",
+                        "pattern": "^[0-9]{2,4}x[0-9]{2,4}$"
+                      },
+                      "asset_id": {
+                        "type": "string",
+                        "maxLength": 64
+                      }
+                    }
+                  }
+                },
+                "error_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 40
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "unresolved_defects": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1500
+      },
+      "gate": "none",
+      "parallel_group": "slides",
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "review",
+      "role": "reviewer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "cover",
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "qa:run",
+        "template:request"
+      ],
+      "brief": "Review the carousel: the cover's and each slide's design spec against the approved copy, the brand kit, the approved facts and the render warnings of their render jobs, and whether the set reads as one story in order. You can see the pixels through qa_view. Delegate to brand_checker, language_checker and culture_checker, one narrow check each. Report the verdict (pass, revise or block) and the findings; rewrite nothing and approve nothing. The platform's deterministic checks (qa_check) run on each composed design spec: call it, quote any failed check as a finding, and look at the pixels with qa_view (one right-to-left locale at least). Store your verdict and findings with qa_review_record once. Request a template repair with template_request_change only for a defect that comes from the template itself.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "verdict",
+          "findings",
+          "checks_run",
+          "needs_native_review"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "revise",
+              "block"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "severity",
+                "area",
+                "location",
+                "issue",
+                "suggestion"
+              ],
+              "properties": {
+                "severity": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "area": {
+                  "enum": [
+                    "brand",
+                    "language",
+                    "culture",
+                    "facts",
+                    "layout",
+                    "other"
+                  ]
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "issue": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "suggestion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          "checks_run": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "brand",
+                "language",
+                "culture"
+              ]
+            }
+          },
+          "needs_native_review": {
+            "type": "boolean"
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 16,
+        "max_budget_usd": "1.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "finalize",
+      "role": "designer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "plan",
+        "imagery",
+        "cover",
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "review"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "approval:request",
+        "consult:ask",
+        "render:use",
+        "qa:run"
+      ],
+      "brief": "Apply the Reviewer's findings that are right (new spec versions and render_compose again where the design changes), then write ONE carousel artifact naming the cover's and the slides' design spec artifacts in order and submit it with approval_request. If the verdict was block, or any piece has no successful composition, do not submit: explain in open_questions. On a revision from the owner, address the owner's note. Before you submit, call qa_check on every design spec you name and fix what fails in a new spec version (the platform runs the same checks at the gate and returns the work to you with the findings if any check fails; that uses one of the two rounds).",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "graphic_artifact_id",
+          "design_spec_artifact_ids",
+          "locales",
+          "applied_findings",
+          "set_aside",
+          "native_review_needed"
+        ],
+        "properties": {
+          "graphic_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "design_spec_artifact_ids": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "locales": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          },
+          "applied_findings": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "set_aside": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "issue",
+                "reason"
+              ],
+              "properties": {
+                "issue": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            }
+          },
+          "native_review_needed": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 14,
+        "max_budget_usd": "0.60",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1500
+      },
+      "gate": "approval:graphic",
+      "parallel_group": null,
+      "revision_rounds": 2,
+      "retry": {
+        "max_attempts": 3
+      }
+    }
+  ]
+}

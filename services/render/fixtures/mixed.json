@@ -1,0 +1,26 @@
+{
+  "locale": "ckb",
+  "dir": "rtl",
+  "params": {
+    "headline": {
+      "text": "ڕێکلامی نوێ لەگەڵ Orbit Vision لە سلێمانی",
+      "lang": "ckb",
+      "dir": "rtl"
+    },
+    "body": {
+      "text": "کەمپەینی هاوینەی 2026 بۆ Instagram و TikTok، بە 3 زمان (کوردی، عەرەبی، English) و ڤیدیۆی کورت.",
+      "lang": "ckb",
+      "dir": "rtl"
+    },
+    "cta": {
+      "text": "Book a call",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "Orbit Vision",
+      "lang": "en",
+      "dir": "ltr"
+    }
+  }
+}

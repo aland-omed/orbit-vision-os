@@ -1,0 +1,14 @@
+{
+  "name": "@orbit/frontend-eslint",
+  "private": true,
+  "type": "module",
+  "description": "ESLint for frontend/. Kept apart because typescript-eslint needs the TypeScript JS API (<6.1); the app itself compiles with TypeScript 7.",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1"
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "key": "concepts",
+  "version": 1,
+  "name": "Campaign concepts",
+  "budget_usd": "10.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "brief",
+      "role": "strategist",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read"
+      ],
+      "brief": "Write the creative brief for this client's campaign concepts. Start from the owner's note in the run trigger and the client's latest approved strategy artifact (artifact_read, kind strategy, status approved); if there is none, work from the note and approved facts and say so in gaps. State the objective, the audience, the one key message, the tone, what the concepts must include and what they must avoid, using only approved facts (knowledge_search). Write nothing to the platform.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "strategy_artifact_id",
+          "objective",
+          "audience",
+          "key_message",
+          "tone",
+          "must_include",
+          "must_avoid",
+          "fact_ids",
+          "gaps"
+        ],
+        "properties": {
+          "strategy_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "key_message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "tone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "must_include": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "must_avoid": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "fact_ids": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 8,
+        "max_budget_usd": "2.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "concepts",
+      "role": "creative_director",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "input_from": [
+        "brief"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "consult:ask"
+      ],
+      "brief": "Draft three distinct campaign concepts from the brief (concept_writer, one angle each), write them as one concept artifact, then run the originality check on that artifact (originality_checker). Do not submit anything: a Reviewer checks the draft next. Report the artifact id, the three concepts and exactly what the originality check returned; if it was not available, say so and give the reason.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "concept_artifact_id",
+          "concepts",
+          "originality"
+        ],
+        "properties": {
+          "concept_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "concepts": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            }
+          },
+          "originality": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "max_similarity"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "scored",
+                  "not_available"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 300
+              },
+              "max_similarity": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 20,
+        "max_budget_usd": "3.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1500
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "review",
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "input_from": [
+        "concepts"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read"
+      ],
+      "brief": "Review the concept artifact written by the concepts step (its id is in that step's output) against the brand kit, the approved facts, language quality and cultural fit. Delegate to brand_checker, language_checker and culture_checker, one narrow check each, then weigh what they return and keep only findings you can point at in the artifact. Report the verdict (pass, revise or block) and the findings; rewrite nothing, write nothing and approve nothing. Say in needs_native_review whether Kurdish or Arabic text needs a native speaker.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "verdict",
+          "findings",
+          "checks_run",
+          "needs_native_review"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "revise",
+              "block"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "severity",
+                "area",
+                "location",
+                "issue",
+                "suggestion"
+              ],
+              "properties": {
+                "severity": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "area": {
+                  "enum": [
+                    "brand",
+                    "language",
+                    "culture",
+                    "facts",
+                    "other"
+                  ]
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "issue": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "suggestion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          "checks_run": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "brand",
+                "language",
+                "culture"
+              ]
+            }
+          },
+          "needs_native_review": {
+            "type": "boolean"
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "1.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "finalize",
+      "role": "creative_director",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "input_from": [
+        "concepts",
+        "review"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "approval:request",
+        "consult:ask"
+      ],
+      "brief": "Apply the Reviewer's findings that are right to the three concepts and write the improved concepts as the next version of the concept artifact (parent_id set), run the originality check on that new version, then submit it with approval_request. If the Reviewer's verdict was block, do not submit: explain in open_questions what cannot be fixed. On a revision from the owner, address the owner's note. Report the final artifact id, the concepts and which findings you applied or set aside and why.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "concept_artifact_id",
+          "concepts",
+          "applied_findings",
+          "set_aside",
+          "originality"
+        ],
+        "properties": {
+          "concept_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "concepts": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title",
+                "hook"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "hook": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            }
+          },
+          "applied_findings": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "set_aside": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "issue",
+                "reason"
+              ],
+              "properties": {
+                "issue": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            }
+          },
+          "originality": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "max_similarity"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "scored",
+                  "not_available"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 300
+              },
+              "max_similarity": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 14,
+        "max_budget_usd": "2.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1200
+      },
+      "gate": "approval:concept",
+      "parallel_group": null,
+      "revision_rounds": 2,
+      "retry": {
+        "max_attempts": 3
+      }
+    }
+  ]
+}

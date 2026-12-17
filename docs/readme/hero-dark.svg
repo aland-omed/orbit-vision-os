@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Orbit Vision OS — the AI agency you can watch work">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3DD6D0" stop-opacity=".42"/><stop offset=".6" stop-color="#3DD6D0" stop-opacity=".07"/><stop offset="1" stop-color="#3DD6D0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F5A524" stop-opacity=".26"/><stop offset="1" stop-color="#F5A524" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(242,244,247,.14)" stroke-width=".6" opacity=".55"/></pattern>
+    <clipPath id="frame"><rect width="1280" height="440" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="#0B0E13"/>
+    <rect width="1280" height="440" fill="url(#grid)"/>
+    <g filter="url(#soft)">
+      <ellipse cx="940" cy="232" rx="300" ry="150" fill="url(#glow)"><animate attributeName="rx" values="300;340;300" dur="16s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="1130" cy="360" rx="220" ry="90" fill="url(#warm)"><animate attributeName="cx" values="1130;1080;1130" dur="20s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <g fill="none" stroke="rgba(242,244,247,.14)" stroke-width="1.2" stroke-dasharray="2 7">
+      <ellipse cx="940" cy="232" rx="120" ry="48"/>
+      <ellipse cx="940" cy="232" rx="178" ry="72"/>
+      <ellipse cx="940" cy="232" rx="236" ry="96"/>
+      <ellipse cx="940" cy="232" rx="294" ry="120"/>
+      <ellipse cx="940" cy="232" rx="352" ry="144"/>
+    </g>
+    <path id="p0" d="M820 232a120 48 0 1 0 240 0a120 48 0 1 0 -240 0" fill="none"/>
+    <path id="p1" d="M762 232a178 72 0 1 0 356 0a178 72 0 1 0 -356 0" fill="none"/>
+    <path id="p2" d="M704 232a236 96 0 1 0 472 0a236 96 0 1 0 -472 0" fill="none"/>
+    <path id="p3" d="M646 232a294 120 0 1 0 588 0a294 120 0 1 0 -588 0" fill="none"/>
+    <path id="p4" d="M588 232a352 144 0 1 0 704 0a352 144 0 1 0 -704 0" fill="none"/>
+    <g><circle r="13.0" fill="#9B8CFF" opacity=".18"/><circle r="7.0" fill="#9B8CFF"/><animateMotion dur="9s" begin="0s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></g>
+    <g><circle r="12.4" fill="#3DD6D0" opacity=".18"/><circle r="6.4" fill="#3DD6D0"/><animateMotion dur="13s" begin="-3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></g>
+    <g><circle r="11.8" fill="#FF8FAB" opacity=".18"/><circle r="5.8" fill="#FF8FAB"/><animateMotion dur="17s" begin="-8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></g>
+    <g><circle r="11.2" fill="#F5A524" opacity=".18"/><circle r="5.2" fill="#F5A524"/><animateMotion dur="23s" begin="-12s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></g>
+    <g><circle r="10.6" fill="#6EC1FF" opacity=".18"/><circle r="4.6" fill="#6EC1FF"/><animateMotion dur="29s" begin="-20s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></g>
+    <circle cx="940" cy="232" r="30" fill="#12161D" stroke="#3DD6D0" stroke-width="4"/>
+    <circle cx="940" cy="232" r="9" fill="#3DD6D0"><animate attributeName="r" values="9;11;9" dur="4s" repeatCount="indefinite"/></circle>
+    <ellipse cx="940" cy="232" rx="52" ry="16" fill="none" stroke="#3DD6D0" stroke-width="2.5" transform="rotate(-18 940 232)" opacity=".85"/>
+    <g font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#A9B1BD">
+      <circle cx="640" cy="400" r="4.5" fill="#9B8CFF"/><text x="651" y="404">Management</text>
+      <circle cx="756.0" cy="400" r="4.5" fill="#3DD6D0"/><text x="767.0" y="404">Research</text>
+      <circle cx="856.8" cy="400" r="4.5" fill="#FF8FAB"/><text x="867.8" y="404">Creative</text>
+      <circle cx="957.5999999999999" cy="400" r="4.5" fill="#F5A524"/><text x="968.5999999999999" y="404">Production</text>
+      <circle cx="1073.6" cy="400" r="4.5" fill="#6EC1FF"/><text x="1084.6" y="404">Advertising</text>
+    </g>
+    <g font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+      <text x="72" y="96" font-size="15" letter-spacing="4" fill="#3DD6D0" font-weight="600">OPEN-SOURCE · AI-NATIVE AGENCY OS</text>
+      <text x="70" y="178" font-size="74" font-weight="800" letter-spacing="-2" fill="#F2F4F7">Orbit Vision</text>
+      <text x="72" y="236" font-size="40" font-weight="300" letter-spacing="10" fill="#A9B1BD">OS</text>
+      <text x="72" y="296" font-size="22" fill="#F2F4F7">The AI agency you can watch work.</text>
+      <text x="72" y="330" font-size="16" fill="#A9B1BD">Real AI agents · a living office · Kurdish, Arabic &amp; English</text>
+    </g>
+    <rect x="72" y="362" width="64" height="4" rx="2" fill="#F5A524"/>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="439" rx="27.5" fill="none" stroke="rgba(242,244,247,.14)"/>
+</svg>

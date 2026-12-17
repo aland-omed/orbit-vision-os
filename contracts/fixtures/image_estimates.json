@@ -1,0 +1,15 @@
+{
+  "note": "Shared by PHP ImagePricing::estimate and the agent service's image cost estimator. Output tokens per image are an upper-bound table scaled by pixels, not provider measurements; they are replaced by measured values after the live proof (docs/LIMITATIONS.md).",
+  "rates_usd_per_million": { "text_input": 5, "image_input": 8, "image_output": 30 },
+  "cases": [
+    { "model": "gpt-image-2.5-flare", "operation": "image.generate", "size": "1024x1024", "quality": "low", "n": 1, "prompt_chars": 100, "reference_images": 0, "output_tokens": 272, "usd": "0.008330" },
+    { "model": "gpt-image-2.5-sunburst", "operation": "image.generate", "size": "1536x1024", "quality": "high", "n": 2, "prompt_chars": 300, "reference_images": 0, "output_tokens": 12480, "usd": "0.374900" },
+    { "model": "gpt-image-2.5-sunburst", "operation": "image.edit", "size": "1024x1024", "quality": "medium", "n": 1, "prompt_chars": 60, "reference_images": 2, "output_tokens": 1056, "usd": "0.159780" },
+    { "model": "gpt-image-2.5-sunburst", "operation": "image.generate", "size": "2048x1152", "quality": "xhigh", "n": 3, "prompt_chars": 1, "reference_images": 0, "output_tokens": 42120, "usd": "1.263605" }
+  ],
+  "cost_cases": [
+    { "usage": { "input_tokens": 52, "output_tokens": 4160, "input_text_tokens": 52, "input_image_tokens": 0 }, "usd": "0.125060" },
+    { "usage": { "input_tokens": 1000, "output_tokens": 0 }, "usd": "0.008000" },
+    { "usage": { "input_tokens": 300, "output_tokens": 100, "input_text_tokens": 100, "input_image_tokens": 200 }, "usd": "0.005100" }
+  ]
+}

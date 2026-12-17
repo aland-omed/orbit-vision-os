@@ -1,0 +1,25 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "params": {
+    "tag": {
+      "text": "الحلقة 3",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "title": {
+      "text": "أسرار زيت الزيتون",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "brand": {
+      "text": "أوربت فيجن",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "layout": {
+      "logo_position": "end",
+      "product_slot": true
+    }
+  }
+}

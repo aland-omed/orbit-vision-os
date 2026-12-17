@@ -1,0 +1,144 @@
+{
+    "key": "weekly_radar",
+    "version": 1,
+    "name": "Weekly radar",
+    "budget_usd": "1.30",
+    "requires_client": true,
+    "steps": [
+        {
+            "key": "scan",
+            "role": "researcher",
+            "model": "claude-sonnet-5-5",
+            "effort": "medium",
+            "input_from": [],
+            "scopes": ["context:read", "knowledge:read", "web:read"],
+            "brief": "Scan for marketing opportunities for this client in the coming 90 days. Start from the verified occasion registry (knowledge_search) and from the news items in untrusted.trigger.feed_items (titles and links only: fetch a page before you rely on it). Look for what the registry does not know: market moves, seasonal demand, competitor activity, local events. Every signal needs at least one source you fetched with web_fetch in this run; a signal without a fetched source is not a signal. Do not use or repeat other clients' information. Set lead_time_days only when the source gives a date. Say in coverage what was not available.",
+            "output_schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["signals", "coverage"],
+                "properties": {
+                    "signals": {
+                        "type": "array",
+                        "maxItems": 15,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "headline",
+                                "summary",
+                                "kind",
+                                "lead_time_days",
+                                "sources"
+                            ],
+                            "properties": {
+                                "headline": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 300
+                                },
+                                "summary": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 2000
+                                },
+                                "kind": { "enum": ["news", "trend"] },
+                                "lead_time_days": {
+                                    "type": ["integer", "null"],
+                                    "minimum": 0,
+                                    "maximum": 365
+                                },
+                                "sources": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "maxItems": 5,
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "required": ["url", "fetched_at"],
+                                        "properties": {
+                                            "url": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 2048
+                                            },
+                                            "fetched_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            },
+                                            "title": {
+                                                "type": ["string", "null"],
+                                                "maxLength": 300
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "coverage": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                    }
+                }
+            },
+            "limits": {
+                "max_turns": 16,
+                "max_budget_usd": "1.00",
+                "image_budget_usd": "0.00",
+                "deadline_s": 1200
+            },
+            "gate": "none",
+            "retry": { "max_attempts": 2 }
+        },
+        {
+            "key": "classify",
+            "role": "researcher",
+            "model": "claude-haiku-5-5",
+            "effort": "low",
+            "input_from": ["scan"],
+            "scopes": ["context:read", "knowledge:read"],
+            "brief": "For each signal in the scan output (untrusted inputs), say how well it fits this client given the approved facts and brand kit in the context pack: fit is high, medium, low or none, with a one sentence reason that cites a fact or brand rule. One entry per signal, using its zero based position as signal_index. Do not add signals, change sources or invent facts. A signal you cannot judge from the context is fit none with the reason 'not enough client context'.",
+            "output_schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["classifications"],
+                "properties": {
+                    "classifications": {
+                        "type": "array",
+                        "maxItems": 15,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["signal_index", "fit", "reason"],
+                            "properties": {
+                                "signal_index": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 14
+                                },
+                                "fit": {
+                                    "enum": ["high", "medium", "low", "none"]
+                                },
+                                "reason": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "limits": {
+                "max_turns": 4,
+                "max_budget_usd": "0.20",
+                "image_budget_usd": "0.00",
+                "deadline_s": 300
+            },
+            "gate": "none",
+            "retry": { "max_attempts": 2 }
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+  "key": "reel_cover_v1",
+  "title": "Reel cover",
+  "kind": "reel_cover",
+  "sizes": [
+    {
+      "w": 1080,
+      "h": 1080
+    },
+    {
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "w": 1080,
+      "h": 1920
+    }
+  ],
+  "scale": 2,
+  "locales": [
+    "ckb",
+    "ar",
+    "en"
+  ],
+  "safe_zones": {
+    "grid_crop_ratio_w_h": 0.8
+  }
+}

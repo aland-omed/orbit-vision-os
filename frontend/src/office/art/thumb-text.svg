@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -66 128 96" width="128" height="96">
+<!-- Thumbnail: a text artifact. Anchor (0,0) is the floor point under the piece. Double-brace tokens are filled at load. -->
+<defs><radialGradient id="ao"><stop offset="0" stop-color="#000" stop-opacity="0.9"/><stop offset="0.6" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><polygon points="1.4,-43.5 -13.0,-36.3 -13.0,-45.3 1.4,-52.5" fill="#E8E2D4"/><line x1="-0.5" y1="-49.0" x2="-10.6" y2="-44.0" stroke="#0B0E13" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/><line x1="-0.5" y1="-46.5" x2="-8.6" y2="-42.4" stroke="#0B0E13" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/><line x1="-0.5" y1="-44.0" x2="-10.1" y2="-39.2" stroke="#0B0E13" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "card_id": "3c9e2a71-5b4d-4e8f-a1c2-7d6e5f4a3b23",
+  "type": "sources",
+  "turn_id": "0b6f3c1e-8a4d-4f6e-9c2b-5d7e1f3a9b20",
+  "created_at": "2026-11-02T10:15:30.000000Z",
+  "source": {
+    "tool": "knowledge_search"
+  },
+  "refs": [
+    {
+      "kind": "client_profile",
+      "ref": "1f2e3d4c-5b6a-4978-8a9b-0c1d2e3f4a5b",
+      "label": "Rojhalat Kitchen",
+      "fetched_at": null
+    }
+  ],
+  "stub": true,
+  "note": "Knowledge search is a stub until the Phase 2 knowledge engine: these are client profile rows (name, sector, city), not approved facts."
+}

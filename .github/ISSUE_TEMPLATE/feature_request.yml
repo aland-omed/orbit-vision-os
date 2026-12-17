@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement or a new workflow
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you have in mind?
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Principles
+      options:
+        - label: I have read docs/PRINCIPLES.md, and this keeps approvals, budgets and client isolation enforced in code.
+          required: true

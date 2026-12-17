@@ -1,0 +1,10 @@
+web: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true PHP_CLI_SERVER_WORKERS=8 php artisan serve --host=127.0.0.1 --port=8000 --no-reload
+horizon: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true php artisan horizon
+reverb: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true php artisan reverb:start --host=127.0.0.1 --port=8080
+scheduler: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true php artisan schedule:work
+vite: npm --prefix frontend run dev
+agent: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true npm --prefix services/agent run dev
+render: npm --prefix services/render run dev
+events: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true php artisan orbit:events:consume
+director: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true php artisan orbit:director:consume
+codex: python3 scripts/with-workspace.py env ORBIT_EXECUTION_MODE=subscription_only ORBIT_NATIVE_SUBSCRIPTIONS_ENABLED=true npm --prefix services/agent run codex:dev

@@ -1,0 +1,2645 @@
+{
+    "_note": "Illustrative sample responses in the documented Instagram insights shape. Values are synthetic, not real performance.",
+    "samples": [
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 451
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 32
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 45
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 656
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 46
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 66
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 779
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 55
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 16
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 78
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 820
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 57
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 16
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 82
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 328
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 2
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 369
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 501
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 35
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 50
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 728
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 51
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 15
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 73
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 865
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 61
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 17
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 87
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 910
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 64
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 18
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 91
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 364
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 410
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 418
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 29
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 42
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 608
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 43
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 6
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 12
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 61
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 722
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 51
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 72
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 760
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 53
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 15
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 76
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 304
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 342
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 484
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 34
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 48
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 704
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 49
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 70
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 836
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 59
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 17
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 84
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 880
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 62
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 18
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 88
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 352
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 396
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 6
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 465
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 33
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 47
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 676
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 47
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 68
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 803
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 56
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 16
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 80
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 845
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 59
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 17
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 85
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 338
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 6
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 380
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 498
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 35
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 50
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 724
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 51
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 14
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 72
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 860
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 60
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 17
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 86
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 905
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 63
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 18
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 91
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 362
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 7
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 407
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 435
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 30
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 44
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 632
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 44
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 4
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 6
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 13
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 63
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 751
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 53
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 15
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 75
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 790
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 55
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 5
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 16
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 79
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 316
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 8
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 356
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        },
+        {
+            "d1": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 1870
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 131
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 11
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 19
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 37
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 187
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d3": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 2720
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 190
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 16
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 27
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 54
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 272
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d7": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3230
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 226
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 19
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 32
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 65
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 323
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "d28": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 3400
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "likes",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 238
+                            }
+                        ],
+                        "title": "likes",
+                        "id": "fixture/likes/lifetime"
+                    },
+                    {
+                        "name": "comments",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 20
+                            }
+                        ],
+                        "title": "comments",
+                        "id": "fixture/comments/lifetime"
+                    },
+                    {
+                        "name": "shares",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 34
+                            }
+                        ],
+                        "title": "shares",
+                        "id": "fixture/shares/lifetime"
+                    },
+                    {
+                        "name": "saved",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 68
+                            }
+                        ],
+                        "title": "saved",
+                        "id": "fixture/saved/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 340
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            },
+            "story_24h": {
+                "data": [
+                    {
+                        "name": "reach",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 1360
+                            }
+                        ],
+                        "title": "reach",
+                        "id": "fixture/reach/lifetime"
+                    },
+                    {
+                        "name": "replies",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 9
+                            }
+                        ],
+                        "title": "replies",
+                        "id": "fixture/replies/lifetime"
+                    },
+                    {
+                        "name": "views",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 1530
+                            }
+                        ],
+                        "title": "views",
+                        "id": "fixture/views/lifetime"
+                    },
+                    {
+                        "name": "total_interactions",
+                        "period": "lifetime",
+                        "values": [
+                            {
+                                "value": 10
+                            }
+                        ],
+                        "title": "total_interactions",
+                        "id": "fixture/total_interactions/lifetime"
+                    }
+                ]
+            }
+        }
+    ]
+}

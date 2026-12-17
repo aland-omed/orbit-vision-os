@@ -1,0 +1,437 @@
+{
+  "key": "script_package",
+  "version": 1,
+  "name": "Script package",
+  "budget_usd": "10.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "script",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "consult:ask"
+      ],
+      "brief": "Write the script and storyboard for one approved concept of this client. Take the concept from the owner's note in the run trigger, else the client's most recent approved concept artifact (artifact_read, kind concept, status approved); if none is approved, write nothing and say so. Write one script artifact (kind script) in the client's primary language with a storyboard of frames, a caption and a call to action, every claim traced to an approved fact.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "script_artifact_id",
+          "concept_artifact_id",
+          "concept_id",
+          "base_locale",
+          "format",
+          "duration_s",
+          "frames",
+          "claims"
+        ],
+        "properties": {
+          "script_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "concept_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "concept_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40
+          },
+          "base_locale": {
+            "enum": [
+              "en",
+              "ckb",
+              "ar"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "duration_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "claims": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claim",
+                "fact_id"
+              ],
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "fact_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              }
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "2.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "localize",
+      "role": "localizer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "script"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "consult:ask"
+      ],
+      "brief": "Localize the Writer's script into the languages this client uses (the client profile in the context pack), one language_variant per language, and assemble one script_package artifact with the storyboard and a variant per language. Numbers, prices, names and dates are copied exactly. Report which locales are in the package and flag in notes what a native speaker should check.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package_artifact_id",
+          "script_artifact_id",
+          "locales",
+          "variants",
+          "native_review_needed"
+        ],
+        "properties": {
+          "package_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "script_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "locales": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          },
+          "variants": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "locale",
+                "frames"
+              ],
+              "properties": {
+                "locale": {
+                  "enum": [
+                    "en",
+                    "ckb",
+                    "ar"
+                  ]
+                },
+                "frames": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 40
+                }
+              }
+            }
+          },
+          "native_review_needed": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "2.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1200
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "review",
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "input_from": [
+        "localize"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read"
+      ],
+      "brief": "Review the script package written by the localize step (its id is in that step's output): every variant against the brand kit, the approved facts, the source script, language quality and cultural fit. Delegate to brand_checker, language_checker and culture_checker, one narrow check each, then weigh what they return and keep only findings you can point at in the artifact. Report the verdict (pass, revise or block) and the findings; rewrite nothing, write nothing and approve nothing. Say in needs_native_review whether Kurdish or Arabic text needs a native speaker.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "verdict",
+          "findings",
+          "checks_run",
+          "needs_native_review"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "revise",
+              "block"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "severity",
+                "area",
+                "location",
+                "issue",
+                "suggestion"
+              ],
+              "properties": {
+                "severity": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "area": {
+                  "enum": [
+                    "brand",
+                    "language",
+                    "culture",
+                    "facts",
+                    "other"
+                  ]
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "issue": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "suggestion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            }
+          },
+          "checks_run": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "brand",
+                "language",
+                "culture"
+              ]
+            }
+          },
+          "needs_native_review": {
+            "type": "boolean"
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "1.50",
+        "image_budget_usd": "0.00",
+        "deadline_s": 900
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 3
+      }
+    },
+    {
+      "key": "finalize",
+      "role": "localizer",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "input_from": [
+        "script",
+        "localize",
+        "review"
+      ],
+      "scopes": [
+        "context:read",
+        "knowledge:read",
+        "artifact:read",
+        "artifact:write",
+        "approval:request",
+        "consult:ask"
+      ],
+      "brief": "Apply the Reviewer's findings that are right to the script package and write the improved package as the next version of the script_package artifact (parent_id set), then submit it with approval_request. If the Reviewer's verdict was block, do not submit: explain in open_questions what cannot be fixed. On a revision from the owner, address the owner's note. Report the final artifact id, the locales and which findings you applied or set aside and why.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package_artifact_id",
+          "locales",
+          "applied_findings",
+          "set_aside",
+          "native_review_needed"
+        ],
+        "properties": {
+          "package_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "locales": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          },
+          "applied_findings": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "set_aside": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "issue",
+                "reason"
+              ],
+              "properties": {
+                "issue": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            }
+          },
+          "native_review_needed": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "en",
+                "ckb",
+                "ar"
+              ]
+            }
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 12,
+        "max_budget_usd": "2.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 1200
+      },
+      "gate": "approval:script",
+      "parallel_group": null,
+      "revision_rounds": 2,
+      "retry": {
+        "max_attempts": 3
+      }
+    }
+  ]
+}

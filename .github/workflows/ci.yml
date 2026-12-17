@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Laravel (Pest, PHPStan, Pint)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "55432"
+      PGPASSWORD: postgres
+      ORBIT_MIGRATOR_DB_PASSWORD: ci-migrator-password
+      ORBIT_APP_DB_PASSWORD: ci-app-password
+      ORBIT_SESSIONS_DB_PASSWORD: ci-sessions-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_pgsql, pgsql, intl, pcntl, bcmath, redis
+          coverage: none
+      - name: Install ffmpeg (footage ingest tests use ffprobe)
+        run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+      - name: Create database roles and databases
+        run: bash docker/postgres/init/01-orbit.sh
+      - name: Configure environment
+        run: |
+          cp .env.example .env
+          sed -i -e 's/^DB_PASSWORD=.*/DB_PASSWORD=ci-app-password/' \
+                 -e 's/^DB_MIGRATOR_PASSWORD=.*/DB_MIGRATOR_PASSWORD=ci-migrator-password/' .env
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('composer.lock') }}
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: php artisan key:generate --no-interaction
+      - name: Pest
+        run: vendor/bin/pest
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+      - name: Pint
+        run: vendor/bin/pint --test
+      - name: Helper scripts
+        run: python3 scripts/test_workspace.py
+
+  frontend:
+    name: Frontend (typecheck, lint, Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            frontend/tools/eslint/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix tools/eslint
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  agent:
+    name: Agent service (typecheck, lint, Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            services/agent/package-lock.json
+            services/agent/tools/eslint/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix tools/eslint
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  render:
+    name: Render service (typecheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/render
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: services/render/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # The render tests compare pixels with golden images made on macOS, so they run locally
+      # (`npm --prefix services/render test`), not here. See docs/TESTING.md.

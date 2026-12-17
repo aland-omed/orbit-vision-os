@@ -1,0 +1,22 @@
+{
+  "_fixture": "FIXTURE, NOT A REAL PROVIDER RECORDING. Hand-built to the ImagesResponse shape in the OpenAI API reference (data[].b64_json, usage with input_tokens_details, size, quality, background, output_format). The 24x16 PNG is synthetic. Replace with a real recording after the first ORBIT_LIVE_TESTS run (p0.images_proof).",
+  "created": 1793600000,
+  "background": "opaque",
+  "output_format": "png",
+  "quality": "low",
+  "size": "1024x1024",
+  "data": [
+    {
+      "b64_json": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAYAAAAMJL+VAAAAHklEQVR4nGOQi1rwn5aYYdSCUQtGLRi1YNSCoWABAPmyIq4e6h/YAAAAAElFTkSuQmCC"
+    }
+  ],
+  "usage": {
+    "input_tokens": 52,
+    "input_tokens_details": {
+      "text_tokens": 52,
+      "image_tokens": 0
+    },
+    "output_tokens": 272,
+    "total_tokens": 324
+  }
+}

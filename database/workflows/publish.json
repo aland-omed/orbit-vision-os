@@ -1,0 +1,81 @@
+{
+  "key": "publish",
+  "version": 1,
+  "name": "Publish an approved piece",
+  "budget_usd": "1.00",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "schedule",
+      "role": "producer",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "input_from": [],
+      "scopes": [
+        "context:read",
+        "graph:read",
+        "artifact:read",
+        "publish:schedule"
+      ],
+      "brief": "Schedule the approved artifact named in the run trigger (artifact_id, account_id, format, caption, media, scheduled_for, optional work_item_id) with publish_schedule, once. Read the artifact first; if it is not approved, do not call the tool and report not_scheduled. The platform decides the gate in code: a standing policy with room for it (status scheduled) or the owner's approval (status requires_approval). You never approve, publish or call a platform. Report the platform's answer exactly, including whether the account is in test mode, where nothing is posted and the result is recorded as a test. Never describe a pending or test-mode publication as published.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "publication_id",
+          "approval_id",
+          "mode",
+          "note"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "requires_approval",
+              "not_scheduled"
+            ]
+          },
+          "publication_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "approval_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "test",
+              "unknown"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 6,
+        "max_budget_usd": "1.00",
+        "image_budget_usd": "0.00",
+        "deadline_s": 300
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 1
+      }
+    }
+  ]
+}

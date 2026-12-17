@@ -1,0 +1,25 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "params": {
+    "tag": {
+      "text": "Episode 3",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "title": {
+      "text": "The secrets of olive oil",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "Orbit Vision",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "layout": {
+      "logo_position": "center",
+      "product_slot": true
+    }
+  }
+}

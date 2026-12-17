@@ -1,0 +1,26 @@
+{
+  "headline": {
+    "text": "لقی نوێمان لە سلێمانی دەکرێتەوە",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "body": {
+    "text": "ڤیتامین و خواردنی تازە بۆ تەواوی ماڵەکەت، هەموو ڕۆژێک لە 10ی بەیانی.",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "cta": {
+    "text": "زیاتر بزانە",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "brand": {
+    "text": "ئۆربیت Vision",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "layout": {
+    "logo_position": "start",
+    "product_slot": true
+  }
+}

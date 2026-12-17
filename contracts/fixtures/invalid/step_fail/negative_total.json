@@ -1,0 +1,25 @@
+{
+  "reason": "max_budget",
+  "detail": "error_max_budget_usd",
+  "errors": [],
+  "spend_known": true,
+  "usage": {
+    "input_tokens": 40210,
+    "output_tokens": 5120,
+    "cache_read_input_tokens": 12000,
+    "cache_creation_input_tokens": 2400
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40210,
+      "outputTokens": 5120,
+      "cacheReadInputTokens": 12000,
+      "cacheCreationInputTokens": 2400,
+      "webSearchRequests": 0,
+      "costUSD": 4.0213
+    }
+  },
+  "total_cost_usd_estimate": -1,
+  "num_turns": 18,
+  "session_id": "5a1c0e4e-3c0a-4c5e-9a2a-6c1f3d2b9e10"
+}

@@ -1,0 +1,14 @@
+{
+    "name": "@orbit/agent-eslint",
+    "private": true,
+    "type": "module",
+    "description": "ESLint and Prettier for services/agent, laid out like frontend/tools/eslint: typescript-eslint needs the TypeScript JS API (<6.1); the service itself compiles with TypeScript 7.",
+    "devDependencies": {
+        "@eslint/js": "10.0.1",
+        "eslint": "10.14.0",
+        "globals": "17.14.0",
+        "prettier": "3.9.10",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.72.1"
+    }
+}

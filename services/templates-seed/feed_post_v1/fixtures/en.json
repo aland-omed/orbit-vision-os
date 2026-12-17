@@ -1,0 +1,29 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "params": {
+    "headline": {
+      "text": "Welcome to Rojhalat Kitchen",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "body": {
+      "text": "Healthy food packed with vitamins, every day from 10 AM to 11 PM (at a price that suits everyone).",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "cta": {
+      "text": "Order now",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "Rojhalat Kitchen",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "layout": {
+      "logo_position": "center"
+    }
+  }
+}

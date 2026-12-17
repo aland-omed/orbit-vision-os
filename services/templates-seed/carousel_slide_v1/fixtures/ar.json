@@ -1,0 +1,29 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "params": {
+    "step": {
+      "text": "2 / 5",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "heading": {
+      "text": "اشرب الماء يومياً",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "body": {
+      "text": "اشرب ثمانية أكواب من الماء على الأقل كل يوم؛ فهذا يساعد على الهضم ويمنح الجسم الطاقة (حوالي 2 لتر).",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "brand": {
+      "text": "أوربت فيجن",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "layout": {
+      "logo_position": "end"
+    }
+  }
+}

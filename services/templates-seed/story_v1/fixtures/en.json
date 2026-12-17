@@ -1,0 +1,30 @@
+{
+  "locale": "en",
+  "dir": "ltr",
+  "params": {
+    "headline": {
+      "text": "Our new branch opens in Sulaymaniyah",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "body": {
+      "text": "Vitamins and fresh food, every day from 10 AM.",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "cta": {
+      "text": "Learn more",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "brand": {
+      "text": "Orbit Vision",
+      "lang": "en",
+      "dir": "ltr"
+    },
+    "layout": {
+      "logo_position": "center",
+      "product_slot": true
+    }
+  }
+}

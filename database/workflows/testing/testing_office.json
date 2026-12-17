@@ -1,0 +1,147 @@
+{
+  "key": "testing_office",
+  "version": 1,
+  "name": "Office test run",
+  "budget_usd": "0.40",
+  "requires_client": true,
+  "steps": [
+    {
+      "key": "research",
+      "role": "researcher",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "input_from": [],
+      "brief": "Office test only (p1.office_v0). This step is driven by POST /api/v1/testing/office in a local environment; no agent session ever runs it.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 1,
+        "max_budget_usd": "0.10",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 1
+      }
+    },
+    {
+      "key": "strategy",
+      "role": "strategist",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "input_from": [
+        "research"
+      ],
+      "brief": "Office test only (p1.office_v0). This step is driven by POST /api/v1/testing/office in a local environment; no agent session ever runs it.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 1,
+        "max_budget_usd": "0.10",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 1
+      }
+    },
+    {
+      "key": "write",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "input_from": [
+        "strategy"
+      ],
+      "brief": "Office test only (p1.office_v0). This step is driven by POST /api/v1/testing/office in a local environment; no agent session ever runs it.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 1,
+        "max_budget_usd": "0.10",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 1
+      }
+    },
+    {
+      "key": "review",
+      "role": "reviewer",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "input_from": [
+        "write"
+      ],
+      "brief": "Office test only (p1.office_v0). This step is driven by POST /api/v1/testing/office in a local environment; no agent session ever runs it.",
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "note"
+        ],
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "limits": {
+        "max_turns": 1,
+        "max_budget_usd": "0.10",
+        "image_budget_usd": "0.00",
+        "deadline_s": 600
+      },
+      "gate": "none",
+      "parallel_group": null,
+      "retry": {
+        "max_attempts": 1
+      }
+    }
+  ]
+}

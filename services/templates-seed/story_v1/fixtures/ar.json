@@ -1,0 +1,30 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "params": {
+    "headline": {
+      "text": "افتتاح فرعنا الجديد في السليمانية",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "body": {
+      "text": "فيتامينات وطعام طازج كل يوم من الساعة 10 صباحاً.",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "cta": {
+      "text": "اعرف المزيد",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "brand": {
+      "text": "أوربت فيجن",
+      "lang": "ar",
+      "dir": "rtl"
+    },
+    "layout": {
+      "logo_position": "end",
+      "product_slot": true
+    }
+  }
+}

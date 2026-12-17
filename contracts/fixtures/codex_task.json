@@ -1,0 +1,23 @@
+{
+  "task_id": "5b0e2f0a-3c1d-4e6f-9a7b-1c2d3e4f5a6b",
+  "kind": "repair",
+  "template_key": "feed_post_v1",
+  "base_commit": "0123456789abcdef0123456789abcdef01234567",
+  "workdir": ".worktrees/5b0e2f0a-3c1d-4e6f-9a7b-1c2d3e4f5a6b",
+  "spec": {
+    "template_key": "feed_post_v1",
+    "template_kind": "feed_post",
+    "languages": ["ckb", "ar", "en"],
+    "sizes": [[1080, 1080], [1080, 1350]],
+    "brand_kit": {
+      "colors": {"primary": "#0b6e4f"},
+      "typography": {"headline": "Vazirmatn"},
+      "tone": "warm",
+      "languages": ["ckb", "ar", "en"],
+      "restrictions": [],
+      "disclaimers": []
+    },
+    "finding": {"summary": "Headline overlaps body", "locale": "en", "size": "1080x1080", "severity": "high"}
+  },
+  "screenshot_path": "/abs/storage/app/private/orbit/template-tasks/5b0e2f0a-3c1d-4e6f-9a7b-1c2d3e4f5a6b/screenshot.png"
+}

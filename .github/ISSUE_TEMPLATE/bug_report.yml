@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. …\n2. …"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Office, Director, Clients and knowledge, Workflows and agents, Creative studio and rendering, Production and calendar, Publishing and ads, Setup and operations, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: AI execution mode
+      options: [subscription_only, api, unavailable, not relevant]
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 16 / Ubuntu 26.04, PHP 8.5.x, Node 24.x, commit abc1234"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove client data, keys and tokens before pasting.
+      render: shell

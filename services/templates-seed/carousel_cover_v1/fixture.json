@@ -1,0 +1,26 @@
+{
+  "title": {
+    "text": "5 ڕێگا بۆ ژیانێکی تەندروستتر",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "subtitle": {
+    "text": "ڕێنمایی ڤیتامین و خواردنی ڕۆژانە بۆ ماڵەکەت",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "swipe": {
+    "text": "بیخزێنە بۆ دواتر",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "brand": {
+    "text": "ئۆربیت Vision",
+    "lang": "ckb",
+    "dir": "rtl"
+  },
+  "layout": {
+    "logo_position": "start",
+    "product_slot": true
+  }
+}
