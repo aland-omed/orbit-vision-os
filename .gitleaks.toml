@@ -1,0 +1,13 @@
+# Secret scanning (gitleaks), run in CI on every push and pull request.
+title = "Orbit Vision OS"
+
+[extend]
+useDefault = true
+
+# The service-contract fixtures carry one dummy capability token so the PHP and TypeScript
+# sides validate the same payloads: header {"alg":"HS256","typ":"JWT"}, payload {"iss":"orbit"},
+# and the literal word "signature" as its signature. It grants nothing. Only this exact token is
+# allowed; any other token or key anywhere is still reported.
+[[allowlists]]
+description = "Dummy capability token in shared contract fixtures"
+regexes = ['''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJvcmJpdCJ9\.c2lnbmF0dXJl$''']
